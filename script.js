@@ -315,3 +315,23 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 });
 
+const carousel = document.querySelector('.carousel');
+const nextBtn = document.querySelector('.next');
+const prevBtn = document.querySelector('.prev');
+let offset = 0;
+
+nextBtn.addEventListener('click', () => {
+  offset -= 220; // card width + gap
+  if (Math.abs(offset) > (carousel.scrollWidth - carousel.clientWidth)) {
+    offset = 0; // loop back
+  }
+  carousel.style.transform = 'translateX(${offset}px)';
+});
+
+prevBtn.addEventListener('click', () => {
+  offset += 220;
+  if (offset > 0) {
+    offset = -(carousel.scrollWidth - carousel.clientWidth); // loop to end
+  }
+  carousel.style.transform = 'translateX(${offset}px)';
+});

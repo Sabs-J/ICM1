@@ -20,7 +20,9 @@ html, body { height: 100%; }
 
 	/* Global typography */
 	--font-base: 'Arial', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-	--font-heading: 'Georgia', 'Times New Roman', serif;
+	--font-heading: 'Blippo', 'Times New Roman', serif;
+	--font-style: bold;
+
 
 	/* Typographic scale */
 	--fs-xs: 12px;
@@ -113,69 +115,57 @@ footer {
 	margin-top: 24px;
 }
 
-/* Small example: style a link in the header to use the header accent */
-header a { color: var(--header-accent); text-decoration: none; }
+.carousel-wrapper {
+  position: relative;
+  width: 80%;
+  margin: auto;
+  overflow: hidden;
+}
 
-/* Notes:
-	 - Use :root variables for theme-wide changes.
-	 - Use the section tokens (prefixed with header/main/footer) to change sections in one place.
-	 - Utilities (.fs-*, .text-*) are helpful for quick overrides in HTML.
-*/
+.carousel {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+}
 
-/* Panels: Reminders and Games */
-.panel { max-width: 900px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-.panel h2 { margin-bottom: 12px; }
-
-/* Reminders list */
-#reminders-list { margin-top: 12px; }
-.reminder-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; }
-
-/* Game area */
-.game-area { display: flex; gap: 16px; align-items: flex-start; }
-canvas#tetris { background: #081421; border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.4); }
-.game-controls { display: flex; flex-direction: column; gap: 8px; }
-
-/* Game tabs */
-.game-tabs { display:flex; gap:8px; margin-bottom:12px; }
-.game-tabs .tab { padding:6px 10px; border-radius:6px; background:#f0f4f8; cursor:pointer; }
-.game-tabs .tab.active { background: var(--color-accent); color: #fff; }
-
-/* Sudoku board */
-.sudoku-board { display: grid; grid-template-columns: repeat(9, 40px); gap:2px; }
-.sudoku-board input { width: 38px; height: 38px; text-align: center; font-size: 18px; border: 1px solid #bbb; }
-.sudoku-board .cell { width: 38px; height:38px; display:flex; align-items:center; justify-content:center; }
-
-/* Thick lines for 3x3 blocks */
-.sudoku-board input:nth-child(3n) { border-right: 2px solid #333; }
-.sudoku-board input:nth-child(n+19):nth-child(-n+27),
-.sudoku-board input:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #333; }
-
-.sudoku-board input[readonly] { background: #f3f4f6; font-weight: bold; }
-
-/* Math area */
-.math-problem { font-size: 20px; margin-bottom: 8px; }
-.math-problem, #math-answer { display:block; margin-bottom:8px; }
-
-/* Mobile responsive tweaks */
-@media (max-width: 700px){
-	.panel { margin: 12px; padding: 12px; }
-	.game-area { flex-direction: column; align-items: center; }
-	canvas#tetris { width: 160px; height: 320px; }
-	.tetris-mobile-controls { display:flex; gap:8px; margin-top:8px; }
-	.tetris-mobile-controls .ctrl { padding: 12px 14px; font-size: 18px; border-radius:8px; }
-	.sudoku-board { grid-template-columns: repeat(9, 32px); gap:2px; }
-	.sudoku-board input { width:30px; height:30px; font-size:16px; }
+.card {
+  min-width: 200px;
+  flex: 0 0 auto;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
 
+.section-button {
+  display: block;       /* make entire section clickable */
+  text-decoration: none; /* remove underline */
+  color: inherit;       /* keep text color */
+}
 
+.panel {
+  background-color: #3498db;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
 
-/* Image helpers */
-.img-fluid { max-width: 100%; height: auto; display: block; }
-.demo-figure { max-width: 900px; margin: 24px auto; text-align: center; }
+.panel:hover {
+  background-color: #2980b9;
+  cursor: pointer;     /* indicates it’s clickable */
+}
 
-/* Draggable cursor hint */
-.site-logo { position: fixed; right: 16px; left: auto; top: 16px; width: 80px; height: auto; z-index: 1000; }
-.site-logo img { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+/* Remove all default margins and paddings */
+body, h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+}
 
+header h1 {
+  margin: 0; /* removes top and bottom margin */
+  padding: 0; /* optional, in case there's padding */
+}
+.hero h2 {	 font-size: var(--fs-lg); margin-bottom: 16px;}
 
